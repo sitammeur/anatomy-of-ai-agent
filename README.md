@@ -10,8 +10,8 @@ the loop stops when it does, or where "memory" actually lives between calls.
 This notebook takes the other route. If you're comfortable reading Python and want to
 know what's actually happening under an agent framework rather than trust that it
 works, you build one yourself here, from scratch, in plain Python, no agent frameworks:
-Model, Scaffolding, Harness, Agent, Context Engineering, Policy, Tool Use, Skills,
-Sub-agents, Multimodal Input. Each concept is a cell you run, not a paragraph you read.
+Model, Scaffolding, Harness, Agent, Context Engineering, Policy, Tool Use, Deferred Tools,
+Skills, Sub-agents, Multimodal Input. Each concept is a cell you run, not a paragraph you read.
 
 ## Why one running example instead of eleven toy demos
 
@@ -21,7 +21,7 @@ more complicated than they are. So this workshop grounds all eleven in one scena
 Maya is flying to Tokyo for work in 3 days. She wants one assistant that can check the
 real multi-day forecast for her dates, turn that into a day-by-day itinerary, tell her
 what to pack, keep her daily budget straight in yen, and sanity-check a real photo of
-what she's packed or what Tokyo looks like right now.
+what she's packed so far.
 
 Every term in this notebook exists because Maya's assistant needs it. A single-day
 weather reading can't answer a multi-day packing question, so `get_weather` grows into
@@ -42,14 +42,14 @@ her trip, not a simplified stand-in for it.
 | 2 | Scaffolding | The model needs tool schemas and a system prompt before it can act like an agent at all |
 | 3 | Harness | Something has to actually run the tool calls the model only describes, and feed the results back |
 | 4 | Agent | Model, scaffolding, and harness stop being three things you wire up separately each time |
-| 5 | Context engineering | A fresh agent instance doesn't remember yesterday's conversation unless something stores it outside the model |
+| 5 | Context engineering | A fresh agent instance doesn't remember yesterday's conversation unless something stores it outside the model, and ideally the model decides what's worth storing |
 | 6 | Policy | Same weights, different system prompt, different behavior — "personality" turns out to be scaffolding, not training |
 | 6b | Reasoning | Some questions are worth the extra latency of step-by-step thinking; most aren't |
-| 7 | Tool use | What the harness does when a real API call fails mid-conversation |
+| 7 | Tool use | What the harness does when a real API call fails mid-conversation, and how it keeps tool schemas out of context until the model asks for them |
 | 8 | Skills | Instructions that only enter the prompt when they're relevant: first via a simple keyword router, then the way real skill systems do it, with the model loading the skill itself |
 | 9 | Sub-agents | One narrow job — turning a weather description into packing advice — delegated to an agent built just for it |
-| 10 | Multimodal input | Some of what Maya needs isn't text: a photo of what Tokyo looks like right now |
-| 11 | Capstone | Every tool, both skills, and the sub-agent, solving the actual trip |
+| 10 | Multimodal input | Some of what Maya needs isn't text: a photo of her half-packed suitcase, checked against the forecast for what's missing |
+| 11 | Capstone | Long-term memory, model-driven skills, deferred tools, the sub-agent, and a real photo, solving the actual trip |
 
 Once you've built each of these by hand, the same pieces read differently inside
 CrewAI or LangGraph. An opaque `Agent()` constructor stops being magic and becomes
